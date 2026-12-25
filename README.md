@@ -84,9 +84,10 @@ No Strava needed. Give Claude the file or folder when it asks.
 |---|---|---|
 | Apple Watch | Health app > your picture > Export All Health Data | A few minutes |
 | COROS | Bulk export in Training Hub on a computer, as FIT. Or [connect COROS to Claude](references/get-your-data.md#coros) | Files arrive by email |
-| Garmin | Full data export from your Garmin account, or Export File on single runs | Can take days |
+| Garmin | [Garmin account data page](https://www.garmin.com/account/datamanagement/) > Export Your Data > Request Data Export. For a few runs: Garmin Connect in a browser > open the run > gear icon > Export File | About 48 hours, up to 30 days. Single runs: none |
 | Polar | account.polar.com > Download your data, or export single sessions | Polar emails you when it's ready |
-| Suunto | Export each run from the app as FIT | None |
+| Suunto | Open each run in the app > three dots > FIT | None |
+| Nike Run Club | nike.com > Account Settings > Privacy > Request Data. May not include routes | About a week |
 | Anything else | Any app that saves runs as GPX, FIT or TCX | Depends |
 
 [Full steps for each app](references/get-your-data.md)
