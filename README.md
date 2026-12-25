@@ -66,3 +66,7 @@ The scripts read your files on your own computer, and the finished video shows r
 - The first run downloads HyperFrames and its own browser, about 500 MB of space, one time.
 - The skill turns off HyperFrames' usage data collection.
 - Rendering uses [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0). Not affiliated with Strava or any watch brand.
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it, and keep the copyright notice.
