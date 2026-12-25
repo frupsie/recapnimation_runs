@@ -1,6 +1,6 @@
 ---
 name: run-recap-video
-description: Makes a vertical 3D "year of running" recap video (Instagram Reel, TikTok, Story) from a person's own runs - one orange line flies through every route of the year, stops at up to four highlights such as fastest 5K, 10K, half marathon or marathon, and ends with all routes gathered into one ball. Works with Strava (paid or free), Garmin, Apple Watch, COROS, Polar, Suunto or any GPX, FIT or TCX files. Use when someone wants a running recap, a Strava year-in-review or wrapped video, or types /run-recap-video.
+description: Makes a vertical 3D "year of running" recap video (Instagram Reel, TikTok, Story) from a person's own runs - one orange line flies through every route of the year, stops at up to four highlights such as fastest 5K, 10K, half marathon or marathon, and ends with all routes gathered into one ball. Works with a paid Strava membership connected to Claude, or with files exported from Garmin, Apple Watch, COROS, Polar, Suunto or any app that saves GPX, FIT or TCX. Free Strava accounts are not supported. Use when someone wants a running recap, a Strava year-in-review or wrapped video, or types /run-recap-video.
 ---
 
 # Run recap video
@@ -17,14 +17,13 @@ Run `node "<S>/scripts/recap.mjs" doctor` quietly before the first question. If 
 
 ### Question 1: where are your runs?
 
-"Do you have a paid Strava subscription?"
-- **Yes** → use the Strava connector: no file and no waiting. If Strava tools are already available in this session, go straight on. If not, give the setup steps in `references/strava-connector.md`, and say they may need a new session afterwards. If they'd rather not connect, use the export below.
-- **No, I use free Strava** → first ask whether a watch or another app recorded the runs. If so, export from that app. If not, give the Strava steps from `references/get-your-data.md`.
-- **I don't use Strava** → ask which app or watch they use, then give that section of `references/get-your-data.md`.
+Say this first, in your own words: "With Strava, this only works if you have a paid membership, because Strava only lets members connect to Claude. Other apps work with exported files." Then ask which one they have:
 
-If the emailed Strava link opens a page with `InvalidAccessKeyId`, follow "If the link shows an error" in `references/get-your-data.md`. It isn't the person's fault.
+- **Strava, paid member** → use the connector. If Strava tools are already available in this session, go straight on. If not, give the setup steps in `references/strava-connector.md`, and say they may need a new session afterwards. Then skip question 2.
+- **Strava, free account** → tell them plainly that the skill can't use a free Strava account. Ask whether a watch or another app recorded the runs. If so, use that app. If not, stop here: they would need a Strava membership. Don't suggest Strava's account download or a way around the membership.
+- **Another app or watch** → ask which one, then give that section of `references/get-your-data.md`.
 
-Give only the steps for their app, not the whole list. If the export takes hours, say they can come back to this chat, or type `/run-recap-video` again, once they have the file.
+Give only the steps for their app, not the whole list. If the export takes hours or days, say they can type `/run-recap-video` again once they have the file.
 
 ### Question 2: where is the file?
 
