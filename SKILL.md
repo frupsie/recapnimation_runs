@@ -18,9 +18,11 @@ Run `node "<S>/scripts/recap.mjs" doctor` quietly before the first question. If 
 ### Question 1: where are your runs?
 
 "Do you have a paid Strava subscription?"
-- **Yes** → offer two ways: the Strava export (simplest and most exact, Strava emails a link that can take a few hours) or the Strava connector (no waiting). For the connector, follow `references/strava-connector.md`.
-- **No, I use free Strava** → give the Strava export steps from `references/get-your-data.md`.
+- **Yes** → use the Strava connector: no file and no waiting. If Strava tools are already available in this session, go straight on. If not, give the setup steps in `references/strava-connector.md`, and say they may need a new session afterwards. If they'd rather not connect, use the export below.
+- **No, I use free Strava** → first ask whether a watch or another app recorded the runs. If so, export from that app. If not, give the Strava steps from `references/get-your-data.md`.
 - **I don't use Strava** → ask which app or watch they use, then give that section of `references/get-your-data.md`.
+
+If the emailed Strava link opens a page with `InvalidAccessKeyId`, follow "If the link shows an error" in `references/get-your-data.md`. It isn't the person's fault.
 
 Give only the steps for their app, not the whole list. If the export takes hours, say they can come back to this chat, or type `/run-recap-video` again, once they have the file.
 

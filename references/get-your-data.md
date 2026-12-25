@@ -12,7 +12,16 @@ On a computer's web browser, not the phone app:
 
 The ZIP holds every year, so last year's bests can be compared. Help page: https://support.strava.com/en-us/articles/15401919-exporting-your-data-and-bulk-export
 
-Only a few runs? Open each run on the website > the "..." menu > **Export GPX** or **Export Original**.
+### If the link shows an error
+A page with `InvalidAccessKeyId` ("The AWS Access Key Id you provided does not exist in our records") means the fault appears to be on Strava's side. Users have reported it since 22 December 2026, also after requesting again, and some had to wait a week before a new request. It may be fixed by now, so check for news. Meanwhile:
+1. Paid Strava: use the connector (`strava-connector.md`).
+2. The runs came from a watch or another app: export from there.
+3. Otherwise: save runs one at a time, as below. Totals then only count the runs they save, so tell them.
+
+Suggest reporting it to Strava support. They shouldn't share the full link.
+
+### One run at a time
+Open each run on the website > the "..." menu > **Export GPX** or **Export Original**.
 
 ## Garmin
 - Everything: request a full data export from your Garmin account's data page. It arrives by email and can take days or longer. The ZIP can be used as it is.

@@ -1,8 +1,25 @@
 # Using the Strava connector (paid Strava only)
 
-The connector is read only and works only for the subscriber's own account. Set it up in Claude under Connectors, or see https://support.strava.com/en-us/articles/15401531-strava-mcp-connector. The person signs in themselves.
+The connector is read only and works only for the subscriber's own account.
 
-The file export is more exact: it holds every run's full timing. Use this route when they don't want to wait for the email.
+## Set it up
+
+Give the steps for the app they are using. The person signs in and approves on Strava's own page. Never ask for their password.
+
+**Claude desktop app or claude.ai**
+1. **Customize > Connectors > Discover**.
+2. Search for **Strava** > **Connect to Claude**.
+3. Sign in to Strava and approve.
+
+**Claude Code in the terminal**
+1. `claude mcp add --transport http strava-mcp https://mcp.strava.com/mcp`
+2. In Claude Code, type `/mcp`, choose **strava-mcp** and sign in.
+
+If the Strava tools don't show up, start a new session and type `/run-recap-video` again. If Strava says the account isn't eligible, they need a paid subscription: use `get-your-data.md`. Help page: https://support.strava.com/en-us/articles/15401531-strava-mcp-connector
+
+## Get the runs
+
+Strava's file export holds every run's full timing, so it is slightly more exact. The connector is quicker.
 
 1. List all runs of the year (`list_activities`), page by page until none are left. Compare the count with what they expect.
 2. For the runs they want to feature, get the best efforts and the detailed streams (location, time, distance).

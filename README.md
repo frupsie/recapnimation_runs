@@ -31,6 +31,8 @@ git clone https://github.com/frupsie/recapnimation_runs "$HOME\.claude\skills\ru
 
 No git? Choose **Code > Download ZIP** above, unzip it, rename the folder to `run-recap-video`, and move it into `.claude/skills` in your home folder.
 
+To update later, run `git pull` inside that folder.
+
 ## Use
 
 Start a new Claude Code session and type:
@@ -47,6 +49,38 @@ Claude asks one question at a time:
 4. Kilometres or miles?
 
 You get an upright 1080 x 1920 video, usually 20 to 40 seconds, and a matching cover picture.
+
+## Getting your runs
+
+### Strava members (paid): connect Strava to Claude
+
+No file needed. The connection is read only: Claude can see your activities but can't change them.
+
+**Claude desktop app or claude.ai**
+1. Open **Customize > Connectors > Discover**.
+2. Search for **Strava** and choose **Connect to Claude**.
+3. Sign in on Strava's own page and approve.
+
+**Claude Code in the terminal**
+1. Run this:
+   ```bash
+   claude mcp add --transport http strava-mcp https://mcp.strava.com/mcp
+   ```
+2. Start Claude Code, type `/mcp`, choose **strava-mcp** and sign in.
+
+Then start a new session, type `/run-recap-video`, and say you want to use the Strava connector. To disconnect later, use the same Connectors page or your Strava settings. More help: [Strava's connector page](https://support.strava.com/en-us/articles/15401531-strava-mcp-connector).
+
+### Not a Strava member: use a file
+
+The connector doesn't work on free Strava accounts, so bring your runs as files. Pick the first one that fits you:
+
+| Where your runs are | What to do |
+|---|---|
+| A watch or its app (Garmin, COROS, Polar, Suunto, Apple Watch) | Export from that app, even if it also syncs to Strava. [Steps for each app](references/get-your-data.md) |
+| Only in free Strava | On strava.com in a computer's browser: **Settings > My Account > Download your account > Get Started > Request download**. Strava emails a ZIP. Don't unzip it. |
+| Only a few runs | On strava.com, open each run > **...** > **Export GPX**. Put the files in one folder. |
+
+> **Strava's emailed link shows an error page with `InvalidAccessKeyId`?** The fault appears to be on Strava's side. Users have reported it since 22 December 2026. Requesting again may not help, so use another row in the table, and tell Strava support.
 
 ## It adapts to your year
 
