@@ -11,9 +11,9 @@ A Claude skill that turns your year of running into a 3D recap video for Reels, 
 - [Claude Code](https://claude.com/claude-code), in the terminal or the Code tab of the desktop app
 - [Node.js](https://nodejs.org) 22.19 or newer
 - [FFmpeg](https://ffmpeg.org)
-- One of these for your runs:
-  - **Strava with a paid membership**, connected to Claude. Free Strava accounts don't work.
-  - **Garmin, Apple Watch, COROS, Polar or Suunto**, using files you export. No Strava needed.
+- A **paid Strava membership**, connected to Claude
+
+> **No paid Strava membership? This skill won't work for you.** Strava only lets paying members connect to Claude. Free users currently can't get their data through Strava's emailed download link either: when we tried it in December 2026, the link opened an error page (`InvalidAccessKeyId`) instead of the ZIP file. Only Strava can fix that. Other running apps aren't supported.
 
 Claude checks for the tools and helps you install what's missing.
 
@@ -45,18 +45,15 @@ Start a new Claude Code session and type:
 
 Claude asks one question at a time:
 
-1. Where are your runs: Strava with a paid membership, or another app?
-2. It connects to Strava, or shows you how to export from your app and asks for the file.
-3. Which distances do you want to feature? Up to four: 5K, 10K, half, marathon, 2.4 km, a mile, your longest run, or any other distance you've run.
-4. Kilometres or miles?
+1. Do you have a paid Strava membership? If Strava isn't connected yet, it shows you how.
+2. Which distances do you want to feature? Up to four: 5K, 10K, half, marathon, 2.4 km, a mile, your longest run, or any other distance you've run.
+3. Kilometres or miles?
 
 You get an upright 1080 x 1920 video, usually 20 to 40 seconds, and a matching cover picture.
 
-## Getting your runs
+## Connect Strava to Claude
 
-### Strava: paid members only
-
-Connect Strava to Claude. No file needed. The connection is read only: Claude can see your activities but can't change them.
+You do this once. The connection is read only: Claude can see your activities but can't change them.
 
 **Claude desktop app or claude.ai**
 1. Open **Customize > Connectors > Discover**.
@@ -70,27 +67,7 @@ Connect Strava to Claude. No file needed. The connection is read only: Claude ca
    ```
 2. Start Claude Code, type `/mcp`, choose **strava-mcp** and sign in.
 
-Then start a new session, type `/run-recap-video`, and say you want to use the Strava connector. To disconnect later, use the same Connectors page or your Strava settings. More help: [Strava's connector page](https://support.strava.com/en-us/articles/15401531-strava-mcp-connector).
-
-### Free Strava: not supported
-
-Strava only lets paid members connect to Claude, so this skill can't use a free Strava account. If a watch or another app recorded your runs, use that app below. Otherwise you would need a Strava membership.
-
-### Other apps: export your runs as files
-
-No Strava needed. Give Claude the file or folder when it asks.
-
-| App | How | Wait |
-|---|---|---|
-| Apple Watch | Health app > your picture > Export All Health Data | A few minutes |
-| COROS | Bulk export in Training Hub on a computer, as FIT. Or [connect COROS to Claude](references/get-your-data.md#coros) | Files arrive by email |
-| Garmin | [Garmin account data page](https://www.garmin.com/account/datamanagement/) > Export Your Data > Request Data Export. For a few runs: Garmin Connect in a browser > open the run > gear icon > Export File | About 48 hours, up to 30 days. Single runs: none |
-| Polar | account.polar.com > Download your data, or export single sessions | Polar emails you when it's ready |
-| Suunto | Open each run in the app > three dots > FIT | None |
-| Nike Run Club | nike.com > Account Settings > Privacy > Request Data. May not include routes | About a week |
-| Anything else | Any app that saves runs as GPX, FIT or TCX | Depends |
-
-[Full steps for each app](references/get-your-data.md)
+Then start a new session and type `/run-recap-video`. To disconnect later, use the same Connectors page or your Strava settings. More help: [Strava's connector page](https://support.strava.com/en-us/articles/15401531-strava-mcp-connector).
 
 ## It adapts to your year
 
@@ -100,16 +77,16 @@ No Strava needed. Give Claude the file or folder when it asks.
 
 ## Privacy
 
-The scripts read your files on your own computer, and the finished video shows route shapes with no map or place names. The `run-recap` folder holds your real GPS tracks, so don't share it. A route's shape can still be recognised by someone who knows the area.
+Claude reads your runs from Strava to make the video, so your routes pass through your Claude session. The scripts run on your own computer and don't upload your runs. The finished video shows route shapes with no map or place names. The `run-recap` folder holds your real GPS tracks, so don't share it. A route's shape can still be recognised by someone who knows the area.
 
 ## Good to know
 
-- Fastest times are measured from your GPS track and can differ from official results by a few seconds. You can give Claude your official time.
+- Fastest times are Strava's own best efforts. Distances Strava doesn't list, such as 2.4 km, are measured from your GPS track. Both can differ from official results by a few seconds. You can give Claude your official time.
 - The sound effects are generated by the skill. No music is included. If you add a song, check that you may use it.
-- Tested on Windows with made-up runs in Apple Health, FIT, GPX and TCX formats, and with one real year of Strava data. Real exports from the other apps, and Mac or Linux, are untested. Please open an issue if yours doesn't work.
+- Tested on Windows with one real year of Strava data. Mac and Linux are untested. Please open an issue if it doesn't work for you.
 - The first run downloads HyperFrames and its own browser, about 500 MB of space, one time.
 - The skill turns off HyperFrames' usage data collection.
-- Rendering uses [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0). Not affiliated with Strava or any watch brand.
+- Rendering uses [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0). Not affiliated with Strava.
 
 ## Licence
 

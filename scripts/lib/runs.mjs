@@ -17,18 +17,19 @@ export function clean(a, zone) {
   if (mv == null && T.length) { mv = 0; for (let i = 1; i < T.length; i++) { const dt = T[i][0] - T[i - 1][0], v = (T[i][1] - T[i - 1][1]) / dt; if (v > 0.5 || (dt <= 3 && v > 0.2)) mv += dt; } }
   let up = a.climb; if (up == null) { up = 0; const E = K.filter(p => p.e != null).map(p => p.e), S = E.map((_, i) => { const w = E.slice(Math.max(0, i - 5), i + 6); return w.reduce((s, x) => s + x, 0) / w.length; }); let lo = S[0]; for (const e of S) { if (e < lo) lo = e; else if (e - lo > 3) { up += e - lo; lo = e; } } }
   const off = a.tz ?? zone(start), day = new Date((start + off) * 1000).toISOString().slice(0, 10);
-  return { start, day, m: a.dist || L, moving: mv || el || 0, elapsed: el || mv || 0, climb: up || 0, src: a.src, file: a.file, geo: K.map(p => [+p.lat.toFixed(6), +p.lon.toFixed(6), p.t == null ? null : +p.t.toFixed(1), +p.d.toFixed(1)]), T };
+  return { start, day, m: a.dist || L, moving: mv || el || 0, elapsed: el || mv || 0, climb: up || 0, id: a.id, eff: a.eff, geo: K.map(p => [+p.lat.toFixed(6), +p.lon.toFixed(6), p.t == null ? null : +p.t.toFixed(1), +p.d.toFixed(1)]), T };
 }
 export function dedupe(R) { // two devices recording the same run count once
-  R.sort((a, b) => a.start - b.start); const out = [], gone = []; const score = r => (r.geo.length > 1 ? 2 : 0) + (r.T.length > 1 ? 1 : 0);
-  for (const r of R) { const i = out.findIndex((q, j) => j >= out.length - 4 && Math.min(q.start + q.elapsed, r.start + r.elapsed) - Math.max(q.start, r.start) > 0.5 * Math.min(q.elapsed, r.elapsed)); if (i < 0) { out.push(r); continue; } const q = out[i], keep = score(r) > score(q) || (score(r) === score(q) && r.m > q.m) ? r : q; out[i] = keep; const x = keep === r ? q : r; gone.push(`${x.day} ${(x.m / 1000).toFixed(2)} km (${x.file})`); }
+  R.sort((a, b) => a.start - b.start); const out = [], gone = []; const score = r => (r.eff ? 4 : 0) + (r.geo.length > 1 ? 2 : 0) + (r.T.length > 1 ? 1 : 0);
+  for (const r of R) { const i = out.findIndex((q, j) => j >= out.length - 4 && Math.min(q.start + q.elapsed, r.start + r.elapsed) - Math.max(q.start, r.start) > 0.5 * Math.min(q.elapsed, r.elapsed)); if (i < 0) { out.push(r); continue; } const q = out[i], keep = score(r) > score(q) || (score(r) === score(q) && r.m > q.m) ? r : q; out[i] = keep; const x = keep === r ? q : r; gone.push(`${x.day} ${(x.m / 1000).toFixed(2)} km`); }
   return { runs: out.sort((a, b) => a.start - b.start), gone };
 }
-export function best(r, D) { // fastest stretch of D metres, stops included, as race times are
+export function best(r, D) { // Strava's own best effort if it lists one, else the fastest stretch of D metres, stops included
   const T = r.T; let b = null;
   if (T.length > 5 && T.at(-1)[1] - T[0][1] >= D) { let j = 0; for (let i = 1; i < T.length; i++) { while (j + 1 < i && T[i][1] - T[j + 1][1] >= D) j++; if (T[i][1] - T[j][1] < D) continue; const f = Math.min(1, (T[i][1] - D - T[j][1]) / (T[j + 1][1] - T[j][1] || 1)), t = T[i][0] - (T[j][0] + f * (T[j + 1][0] - T[j][0])); if (t / D * 1000 > 135 && (!b || t < b.s)) b = { s: t, a: T[i][1] - D, b: T[i][1], how: 'measured' }; } }
   if (!b && r.m >= D * 0.995 && r.m <= D * 1.02 && r.elapsed) { const s = r.elapsed * D / r.m; if (s / D * 1000 > 135) b = { s, a: 0, b: r.m, how: 'whole run' }; } // 20.99 km on the watch still counts as a half
   if (b) b.s = Math.ceil(b.s - 0.05); // round up to the second, as races and Strava do
+  if (r.eff?.[D]) return { a: b ? b.a : 0, b: b ? b.b : r.m, s: r.eff[D], how: 'Strava' };
   return b;
 }
 export const clock = s => { s = Math.floor(s + 1e-6); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), p = v => String(v).padStart(2, '0'); return h ? `${h}:${p(m)}:${p(s % 60)}` : `${m}:${p(s % 60)}`; };

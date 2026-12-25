@@ -4,8 +4,8 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 export const MAX = 4;
 const say = (d, mi) => { const [, m, x] = d.split('-').map(Number); return mi ? `${MON[m - 1]} ${x}` : `${x} ${MON[m - 1]}`; };
 export function table(all, year) { // fastest time for every usual distance this year, and the best from earlier years
-  const now = all.filter(r => +r.day.slice(0, 4) === year), old = all.filter(r => +r.day.slice(0, 4) < year);
-  const find = (L, D) => { let b = null; for (const r of L) { const x = best(r, D); if (x && (!b || x.s < b.s)) b = { ...x, run: r }; } return b; };
+  const now = all.filter(r => !r.ghost && +r.day.slice(0, 4) === year), old = all.filter(r => +r.day.slice(0, 4) < year);
+  const find = (L, D) => { let b = null; const known = L.filter(r => r.eff?.[D]); for (const r of known.length ? known : L) { const x = best(r, D); if (x && (!b || x.s < b.s)) b = { ...x, run: r }; } return b; };
   return { now, old, find, rows: Object.keys(DIST).map(k => ({ ...distance(k), hit: find(now, DIST[k][0]) })).filter(r => r.hit) };
 }
 export function choose(all, { year, highlights, picks = {}, mi }) {
