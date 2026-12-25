@@ -19,7 +19,7 @@ Run `node "<S>/scripts/recap.mjs" doctor` quietly before the first question. If 
 
 Say this first, in your own words: "With Strava, this only works if you have a paid membership, because Strava only lets members connect to Claude. Other apps work with exported files." Then ask which one they have:
 
-- **Strava, paid member** → use the connector. If Strava tools are already available in this session, go straight on. If not, give the setup steps in `references/strava-connector.md`, and say they may need a new session afterwards. Then skip question 2.
+- **Strava, paid member** → use the connector. If Strava tools are already available in this session, go straight on. If not, give the setup steps in `references/strava-connector.md`, and say they may need a new session afterwards. Don't ask question 2: save their runs as that file describes and pass it to the `read` command under question 2 yourself.
 - **Strava, free account** → tell them plainly that the skill can't use a free Strava account. Ask whether a watch or another app recorded the runs. If so, use that app. If not, stop here: they would need a Strava membership. Don't suggest Strava's account download or a way around the membership.
 - **Another app or watch** → ask which one, then give that section of `references/get-your-data.md`.
 
