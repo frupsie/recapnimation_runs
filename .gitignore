@@ -1,0 +1,13 @@
+# personal run data and results: never commit these
+run-recap/
+runs.json
+*.gpx
+*.fit
+*.tcx
+*.gz
+*.zip
+*.mp4
+export.xml
+activities.csv
+node_modules/
+.DS_Store
